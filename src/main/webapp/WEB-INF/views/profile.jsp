@@ -1,0 +1,13 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="pageTitle" value="Profile" /><c:set var="active" value="profile" />
+<%@ include file="includes/header.jsp" %>
+<div class="container-fluid p-4"><div class="row g-4"><div class="col-lg-3"><%@ include file="includes/sidebar.jsp" %></div><main class="col-lg-9">
+  <div class="mb-4"><h1 class="h3 fw-bold">Profile Management</h1><p class="text-muted">Update account details and rotate your password securely.</p></div>
+  <c:if test="${not empty error}"><div class="alert alert-danger"><c:out value="${error}" /></div></c:if><c:if test="${not empty success}"><div class="alert alert-success"><c:out value="${success}" /></div></c:if>
+  <div class="row g-4">
+    <div class="col-xl-6"><div class="app-card p-4 h-100"><h2 class="h5 fw-bold mb-3">Profile Information</h2><form method="post" action="${pageContext.request.contextPath}/profile"><input type="hidden" name="action" value="profile"><div class="mb-3"><label class="form-label fw-semibold">Username</label><input class="form-control" value="${fn:escapeXml(sessionScope.user.username)}" disabled></div><div class="mb-3"><label class="form-label fw-semibold">Full Name</label><input class="form-control" name="fullName" value="${fn:escapeXml(sessionScope.user.fullName)}" required></div><div class="mb-3"><label class="form-label fw-semibold">Email</label><input class="form-control" type="email" name="email" value="${fn:escapeXml(sessionScope.user.email)}" required></div><button class="btn btn-primary rounded-pill px-4">Update Profile</button></form></div></div>
+    <div class="col-xl-6"><div class="app-card p-4 h-100"><h2 class="h5 fw-bold mb-3">Change Password</h2><form method="post" action="${pageContext.request.contextPath}/profile"><input type="hidden" name="action" value="password"><div class="mb-3"><label class="form-label fw-semibold">Current Password</label><input class="form-control" type="password" name="currentPassword" required></div><div class="mb-3"><label class="form-label fw-semibold">New Password</label><input class="form-control" type="password" name="newPassword" required><small class="text-muted">Use uppercase, lowercase, number, and symbol.</small></div><div class="mb-3"><label class="form-label fw-semibold">Confirm New Password</label><input class="form-control" type="password" name="confirmPassword" required></div><button class="btn btn-primary rounded-pill px-4">Change Password</button></form></div></div>
+  </div>
+</main></div></div>
+<%@ include file="includes/footer.jsp" %>
